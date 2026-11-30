@@ -735,6 +735,11 @@ select:focus-visible,
   }
 
   /* Shrink beside the number instead of wrapping under it; padding (not flex) keeps the shared baseline and a 44px target. */
+  /* Tech wraps under the title on phones, so give the media below it room. */
+  .index-body {
+    margin-top: 1rem;
+  }
+
   .index-title {
     flex: 1 1 0;
     min-width: 0;
