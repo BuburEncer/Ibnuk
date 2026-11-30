@@ -6,6 +6,8 @@ import { PasswordProvider, PasswordInput } from "./password-context";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Admin", robots: { index: false } };
+
 const ERROR_MESSAGES: Record<string, string> = {
   invalid: "Wrong password or invalid data.",
   dbfailure: "Could not save. Please try again.",

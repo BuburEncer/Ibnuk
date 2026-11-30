@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
+import { siteDescription, siteOpenGraph } from "../lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -7,9 +8,11 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+// On Vercel, Next.js resolves og:image URLs from the production domain, so no metadataBase.
 export const metadata: Metadata = {
-  title: "Ibnu Qayyim",
-  description: "Personal business card of Ibnu Qayyim.",
+  title: { default: "Ibnu Qayyim", template: "%s | Ibnu Qayyim" },
+  description: siteDescription,
+  openGraph: siteOpenGraph,
 };
 
 export default function RootLayout({

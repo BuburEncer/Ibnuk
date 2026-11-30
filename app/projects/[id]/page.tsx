@@ -1,13 +1,35 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { collectSkills, getProject, listGallery, parseProjectId, splitParagraphs } from "../../../lib/projects";
 import { orderedLinks } from "../../../lib/platform";
+import { siteOpenGraph } from "../../../lib/site";
 import PlatformLink from "../platform-link";
 import GalleryCarousel from "../gallery-carousel";
 import ProjectImage from "../project-image";
 import SkillIcon from "../skill-icon";
 
 export const dynamic = "force-dynamic";
+
+// Metadata and page share one DB query per request.
+const loadProject = cache(getProject);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const id = parseProjectId((await params).id);
+  const project = id === null ? null : (await loadProject(id)).project;
+  if (!project) return { title: "Projects" };
+  const description = splitParagraphs(project.description)[0]?.slice(0, 200);
+  return {
+    title: project.title,
+    description,
+    openGraph: { ...siteOpenGraph, title: `${project.title} | Ibnu Qayyim`, description },
+  };
+}
 
 export default async function ProjectPage({
   params,
@@ -16,7 +38,7 @@ export default async function ProjectPage({
 }) {
   const id = parseProjectId((await params).id);
   if (id === null) notFound();
-  const [{ project, failed }, gallery] = await Promise.all([getProject(id), listGallery(id)]);
+  const [{ project, failed }, gallery] = await Promise.all([loadProject(id), listGallery(id)]);
 
   return (
     <main className="subpage projects-page">

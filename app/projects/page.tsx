@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { collectSkills, groupProjects, getProjectListState, listProjects, splitParagraphs } from "../../lib/projects";
 import { orderedLinks } from "../../lib/platform";
+import { siteOpenGraph } from "../../lib/site";
 import PlatformLink from "./platform-link";
 import ProjectImage from "./project-image";
 import SkillIcon from "./skill-icon";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = { title: "Projects", openGraph: { ...siteOpenGraph, title: "Projects | Ibnu Qayyim" } };
 
 function ProjectList({
   projects,
