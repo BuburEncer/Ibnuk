@@ -192,7 +192,8 @@ select:focus-visible,
   transition: transform 0.15s;
 }
 
-.view-link:hover svg {
+.view-link:hover svg,
+.view-link:focus-visible svg {
   transform: translate(2px, -2px);
 }
 
