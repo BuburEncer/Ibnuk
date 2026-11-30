@@ -734,9 +734,10 @@ select:focus-visible,
     min-height: 44px;
   }
 
+  /* Shrink beside the number instead of wrapping under it; padding (not flex) keeps the shared baseline and a 44px target. */
   .index-title {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-block: 0.6rem;
   }
 }
