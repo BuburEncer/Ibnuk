@@ -52,7 +52,7 @@ export default function Home() {
         </text>
       </svg>
 
-      {/* SVG text can't reflow, so phones get the same card as HTML instead of a ~8px scaled SVG. */}
+      {/* SVG text can't reflow, so phones get the same card as HTML instead of a ~8px scaled SVG. Edit both cards. */}
       <div className="card-narrow">
         <h1 className="small-caps">
           <a href="https://www.linkedin.com/in/ibnu-qayyim/" target="_blank" rel="noopener">

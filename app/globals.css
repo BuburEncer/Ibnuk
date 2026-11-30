@@ -51,102 +51,6 @@ select:focus-visible,
   dominant-baseline: hanging;
 }
 
-.card-narrow {
-  display: none;
-}
-
-@media (max-width: 40rem) {
-  body {
-    padding: 0;
-  }
-
-  .business-card {
-    display: none;
-  }
-
-  .card-narrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem 1rem;
-    text-align: center;
-    font-size: 1.05rem;
-    line-height: 1.3;
-  }
-
-  .card-narrow h1 {
-    margin: 0;
-    font-size: 1.9rem;
-  }
-
-  .card-narrow p {
-    margin: 0;
-  }
-
-  .card-narrow h1 + p {
-    margin-bottom: 2rem;
-  }
-
-  .card-narrow .card-strong {
-    margin-top: 1.5rem;
-    font-size: 1.3rem;
-    font-weight: 600;
-  }
-
-  /* Inline links get a 44px tall tap area without changing the text layout. */
-  .card-narrow a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .card-links {
-    display: flex;
-    margin-top: 0.5rem;
-    font-weight: 700;
-  }
-
-  .card-links a {
-    padding: 0 0.75rem;
-  }
-
-  /* Visual separator only; the empty alt text keeps screen readers from reading it. */
-  .card-links a + a::before {
-    content: "|" / "";
-    margin-right: 0.75rem;
-    font-weight: 400;
-  }
-
-  .card-links a + a {
-    padding-left: 0;
-  }
-
-  .subpage .title {
-    font-size: 2.25rem;
-    margin-bottom: 2rem;
-  }
-
-  .subpage .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    min-height: 44px;
-    margin-bottom: 1rem;
-  }
-
-  .admin-form input,
-  .admin-form select,
-  .admin-form button {
-    min-height: 44px;
-  }
-
-  .index-title {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
 .small-caps {
   font-variant-caps: small-caps;
   letter-spacing: 0.02em;
@@ -741,4 +645,98 @@ select:focus-visible,
   font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
+}
+
+/* Phone overrides. Kept last so they win over the base rules above. */
+.card-narrow {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  body {
+    padding: 0;
+  }
+
+  .business-card {
+    display: none;
+  }
+
+  .card-narrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .card-narrow h1 {
+    margin: 0;
+    font-size: 1.9rem;
+  }
+
+  .card-narrow p {
+    margin: 0;
+  }
+
+  .card-narrow .card-strong {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  /* Inline links get a 44px tall tap area without changing the text layout. */
+  .card-narrow a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .card-links {
+    display: flex;
+    margin-top: 0.5rem;
+    font-weight: 700;
+  }
+
+  .card-links a {
+    padding: 0 0.75rem;
+  }
+
+  /* Visual separator only; the empty alt text keeps screen readers from reading it. */
+  .card-links a + a::before {
+    content: "|";
+    content: "|" / "";
+    margin-right: 0.75rem;
+    font-weight: 400;
+  }
+
+  .card-links a + a {
+    padding-left: 0;
+  }
+
+  .subpage .title {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .subpage .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 44px;
+    margin-bottom: 1rem;
+  }
+
+  .admin-form input,
+  .admin-form select,
+  .admin-form button {
+    min-height: 44px;
+  }
+
+  .index-title {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
