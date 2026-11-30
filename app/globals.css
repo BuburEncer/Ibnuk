@@ -51,8 +51,7 @@ select:focus-visible,
   dominant-baseline: hanging;
 }
 
-/* Narrow viewports get the portrait card; only one is ever rendered (display:none drops it from the a11y tree too). */
-.business-card-narrow {
+.card-narrow {
   display: none;
 }
 
@@ -61,19 +60,90 @@ select:focus-visible,
     padding: 0;
   }
 
-  .business-card-wide {
+  .business-card {
     display: none;
   }
 
-  .business-card-narrow {
-    display: block;
-    width: min(100%, 360px);
-    padding: 0 1rem;
+  .card-narrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .card-narrow h1 {
+    margin: 0;
+    font-size: 1.9rem;
+  }
+
+  .card-narrow p {
+    margin: 0;
+  }
+
+  .card-narrow h1 + p {
+    margin-bottom: 2rem;
+  }
+
+  .card-narrow .card-strong {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  /* Inline links get a 44px tall tap area without changing the text layout. */
+  .card-narrow a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .card-links {
+    display: flex;
+    margin-top: 0.5rem;
+    font-weight: 700;
+  }
+
+  .card-links a {
+    padding: 0 0.75rem;
+  }
+
+  /* Visual separator only; the empty alt text keeps screen readers from reading it. */
+  .card-links a + a::before {
+    content: "|" / "";
+    margin-right: 0.75rem;
+    font-weight: 400;
+  }
+
+  .card-links a + a {
+    padding-left: 0;
   }
 
   .subpage .title {
     font-size: 2.25rem;
     margin-bottom: 2rem;
+  }
+
+  .subpage .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 44px;
+    margin-bottom: 1rem;
+  }
+
+  .admin-form input,
+  .admin-form select,
+  .admin-form button {
+    min-height: 44px;
+  }
+
+  .index-title {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
@@ -369,6 +439,15 @@ select:focus-visible,
 
 .gallery-dots button[aria-current="true"]::before {
   background: #050505;
+}
+
+/* Phones: full 44px targets for thumbs. */
+@media (max-width: 40rem) {
+  .gallery-arrow,
+  .gallery-dots button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .gallery figcaption {
