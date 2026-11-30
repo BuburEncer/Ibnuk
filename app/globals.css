@@ -179,6 +179,29 @@ select:focus-visible,
   text-underline-offset: 0.2em;
 }
 
+.view-link {
+  gap: 0.25rem;
+}
+
+.view-link svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.15s;
+}
+
+.view-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-link svg {
+    transition: none;
+  }
+}
+
 /* Logo-only link: 44px tap target, logo dims on hover. */
 .projects-list .link-icon,
 .detail-links .link-icon {
@@ -421,6 +444,9 @@ select:focus-visible,
 }
 
 .index-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   margin: -0.6rem 0 1.1rem 3.1rem;
 }
 

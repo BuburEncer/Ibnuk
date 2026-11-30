@@ -62,6 +62,12 @@ function ProjectList({
             {project.description && <p className="desc">{project.description}</p>}
           </div>
           <p className="index-links">
+            <Link className="link view-link" href={`/projects/${project.id}`}>
+              View project
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </Link>
             {orderedLinks([project.link, project.link2]).map((href) => (
               <PlatformLink key={href} href={href} />
             ))}
