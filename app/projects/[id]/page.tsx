@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collectSkills, getProject, listGallery, parseProjectId } from "../../../lib/projects";
+import { collectSkills, getProject, listGallery, parseProjectId, splitParagraphs } from "../../../lib/projects";
 import { orderedLinks } from "../../../lib/platform";
 import PlatformLink from "../platform-link";
 import GalleryCarousel from "../gallery-carousel";
@@ -54,7 +54,9 @@ export default async function ProjectPage({
               alt={`${project.title} project screenshot`}
             />
           )}
-          {project.description && <p className="desc detail-desc">{project.description}</p>}
+          {splitParagraphs(project.description).map((text, i) => (
+            <p key={i} className="desc detail-desc">{text}</p>
+          ))}
           <p className="detail-links">
             {orderedLinks([project.link, project.link2]).map((href) => (
               <PlatformLink key={href} href={href} />

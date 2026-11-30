@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { collectSkills, groupProjects, getProjectListState, listProjects } from "../../lib/projects";
+import { collectSkills, groupProjects, getProjectListState, listProjects, splitParagraphs } from "../../lib/projects";
 import { orderedLinks } from "../../lib/platform";
 import PlatformLink from "./platform-link";
 import ProjectImage from "./project-image";
@@ -59,7 +59,11 @@ function ProjectList({
                 />
               )
             )}
-            {project.description && <p className="desc">{project.description}</p>}
+            {splitParagraphs(project.description)
+              .slice(0, 1)
+              .map((text) => (
+                <p key="desc" className="desc">{text}</p>
+              ))}
           </div>
           <p className="index-links">
             <Link className="link view-link" href={`/projects/${project.id}`}>

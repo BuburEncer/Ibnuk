@@ -129,3 +129,11 @@ export function collectSkills(rows: { technologies: string | null }[]): string[]
   }
   return [...seen.values()];
 }
+
+// Descriptions use blank lines between paragraphs; the list shows only the first.
+export function splitParagraphs(text: string | null): string[] {
+  return (text ?? "")
+    .split(/\r?\n\s*\r?\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}

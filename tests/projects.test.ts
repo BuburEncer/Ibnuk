@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { groupProjects, getProjectListState, collectSkills, parseProjectId } from "../lib/projects";
+import { groupProjects, getProjectListState, collectSkills, parseProjectId, splitParagraphs } from "../lib/projects";
 
 describe("groupProjects", () => {
   it("splits projects into ai, software and other", () => {
@@ -62,4 +62,17 @@ describe("parseProjectId", () => {
     "rejects %j",
     (raw) => expect(parseProjectId(raw)).toBeNull(),
   );
+});
+
+describe("splitParagraphs", () => {
+  it("splits on blank lines, trims and drops empty parts", () => {
+    expect(splitParagraphs("First.\n\n  Second\nline. \r\n\r\n\n")).toEqual([
+      "First.",
+      "Second\nline.",
+    ]);
+  });
+  it("returns no paragraphs for null or blank text", () => {
+    expect(splitParagraphs(null)).toEqual([]);
+    expect(splitParagraphs("  \n\n ")).toEqual([]);
+  });
 });
