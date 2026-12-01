@@ -74,7 +74,7 @@ export default function AdminActions({
           <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" />
         </label>
         <label>
-          Video (optional, max 20 MB: MP4/WebM)
+          Video (optional, max 4 MB: MP4/WebM; image and video together under 4.5 MB)
           <input type="file" name="video" accept="video/mp4,video/webm" />
         </label>
         {project.hasVideo && (

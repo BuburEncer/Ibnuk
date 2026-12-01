@@ -42,7 +42,7 @@ Tabel tunggal `projects`:
 - `source` text, nullable (`github` atau `kaggle`)
 - `category` text, nullable (`ai` atau `software`)
 - `image` text, nullable (data URL base64 hasil upload, maks 2 MB, tipe PNG/JPEG/WebP/GIF)
-- `video` text, nullable (data URL base64 hasil upload, maks 20 MB, tipe MP4/WebM)
+- `video` text, nullable (data URL base64 hasil upload, maks 4 MB, tipe MP4/WebM)
 - `created_at` timestamp
 
 Kolom metadata nullable supaya baris lama tetap valid. Baris tanpa `category` tampil di seksi `Lainnya`.
@@ -79,7 +79,7 @@ Unit test via Vitest. Pengujian E2E manual.
 - **Drizzle bukan Prisma**: lebih tipis, hasil bundle kecil, ramah serverless.
 - **Password tunggal, bukan user accounts**: satu admin. YAGNI auth penuh.
 - **Daftar proyek dikurasi manual**: tanpa GitHub API fetch. Stabil, terkontrol.
-- **Gambar base64 di Postgres, bukan file lokal atau hotlink**: Vercel menghapus `public/` tiap deploy, dan storage eksternal butuh API key. Satu kolom teks per media. Batas 2 MB untuk gambar, 20 MB untuk video; bila media mulai besar, pindah ke object storage.
+- **Gambar base64 di Postgres, bukan file lokal atau hotlink**: Vercel menghapus `public/` tiap deploy, dan storage eksternal butuh API key. Satu kolom teks per media. Batas 2 MB untuk gambar, 4 MB untuk video, karena Vercel menolak request di atas 4,5 MB; bila media mulai besar, pindah ke object storage.
 - **Media disajikan lewat route, bukan data URL di HTML**: data URL membuat ukuran halaman tumbuh bersama media (satu video 20 MB jadi sekitar 27 MB HTML). Halaman hanya menerima tanda `hasImage`/`hasVideo` dan memuat byte dari route. Lihat bagian "Media utama proyek".
 - **Satu kolom daftar, bukan grid kartu**: bahasa visual kartu bisnis di `/` diteruskan, halaman menyatu dengan hero.
 
@@ -181,7 +181,7 @@ app/projects/[id]/media/[kind]/route.ts    # kind = image | video
 - **`no-cache` + ETag, bukan `max-age`**: berbeda dengan gambar galeri, media utama diganti di tempat oleh `updateProject`. `max-age` akan menyajikan gambar lama setelah diganti. Dengan ETag, browser tetap bertanya tiap kali tetapi cukup menerima 304 bila isi sama.
 - **Range satu potong ditangani sendiri**: Safari tidak memutar video tanpa respons 206, dan Route Handler Next.js tidak menanganinya otomatis. Multi-range jarang dipakai pemutar video, jadi dilewati.
 - **Potongan 2 MiB dan stream untuk 200**: Vercel menolak respons non-stream di atas 4.5 MB (`FUNCTION_PAYLOAD_TOO_LARGE`). Pemutar membuka video dengan `bytes=0-`, jadi tanpa batas potongan video di atas 4.5 MB tidak bisa diputar setelah deploy. Pemutar otomatis meminta potongan berikutnya. Respons 200 tanpa Range dikirim sebagai `ReadableStream`, yang tidak kena batas itu.
-- **Byte tetap dibaca utuh dari DB per request**: untuk Range sekalipun, seluruh data URL dibaca lalu dipotong. Cukup untuk video maks 20 MB dan lalu lintas portofolio. Bila beban naik, pindah ke object storage.
+- **Byte tetap dibaca utuh dari DB per request**: untuk Range sekalipun, seluruh data URL dibaca lalu dipotong. Cukup untuk video maks 4 MB dan lalu lintas portofolio. Bila beban naik, pindah ke object storage.
 
 ### Testing
 

@@ -13,7 +13,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   dbfailure: "Could not save. Please try again.",
   "image-too-large": "Image is too large. Maximum 2 MB.",
   "image-type": "Unsupported image format. Use PNG, JPEG, WebP or GIF.",
-  "video-too-large": "Video is too large. Maximum 20 MB.",
+  "video-too-large": "Video is too large. Maximum 4 MB.",
   "video-type": "Unsupported video format. Use MP4 or WebM.",
   caption: "Caption is required (max 500 characters).",
 };
@@ -56,7 +56,7 @@ export default async function AdminPage({
             <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" />
           </label>
           <label>
-            Video (optional, max 20 MB: MP4/WebM)
+            Video (optional, max 4 MB: MP4/WebM; image and video together under 4.5 MB)
             <input type="file" name="video" accept="video/mp4,video/webm" />
           </label>
           <label>

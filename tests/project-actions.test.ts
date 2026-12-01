@@ -149,7 +149,9 @@ describe("project write validation", () => {
     await expect(
       createProject(form({ ...valid, video: mp4OfSize(4 * 1024 * 1024) })),
     ).rejects.toThrow("REDIRECT:/projects");
-    expect(insertValues).toHaveBeenCalled();
+    expect(insertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ video: expect.stringMatching(/^data:video\/mp4;base64,/) }),
+    );
   });
 
   it("rejects videos larger than 4 MB before insert", async () => {
