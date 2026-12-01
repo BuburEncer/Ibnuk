@@ -124,6 +124,7 @@ describe("readContentDir", () => {
     ["p", { ...base, gallery: [{ file: "a.png", caption: "x".repeat(501) }] }, { "a.png": PNG }, "p: gallery[0].caption"],
     ["p", { ...base, gallery: [{ file: "nope.png", caption: "c" }] }, {}, "p: gallery[0].file"],
     ["p", { ...base, gallery: "a.png" }, {}, "p: gallery"],
+    ["p", { ...base, gallery: [{ file: "a.png", caption: "c", alt: "x" }] }, { "a.png": PNG }, "p: gallery[0].alt"],
   ] as const)("rejects %s with an error naming %s", (slug, data, files, expected) => {
     project(slug, data, files as Record<string, Buffer | string>);
     expect(errorOf(() => readContentDir(root))).toContain(expected);
@@ -145,6 +146,22 @@ describe("readContentDir", () => {
     MP4.copy(video);
     project("p", { ...base, video: "v.mp4" }, { "v.mp4": video });
     expect(errorOf(() => readContentDir(root))).toContain("p: video");
+  });
+
+  it("treats null media as absent and accepts a BOM in project.json", () => {
+    const dir = join(root, "bom");
+    mkdirSync(dir);
+    writeFileSync(join(dir, "project.json"), "﻿" + JSON.stringify({ ...base, image: null, video: null }));
+    expect(readContentDir(root)[0]).toMatchObject({ image: null, video: null });
+  });
+
+  it("reports a media name that points at a folder like any other bad file", () => {
+    project("p", { ...base, image: "x.png" });
+    mkdirSync(join(root, "p", "x.png"));
+    project("q", { ...base, category: "web" });
+    const message = errorOf(() => readContentDir(root));
+    expect(message).toContain("p: image");
+    expect(message).toContain("q: category");
   });
 
   it("rejects broken JSON and reports every invalid folder at once", () => {

@@ -82,8 +82,12 @@ async function apply(plan: ImportPlan) {
       await tx.update(projects).set(columns(project)).where(eq(projects.id, id));
       if (changes.includes("gallery")) await writeGallery(tx, id, project);
     }
-    for (const project of plan.add) {
-      const [{ id }] = await tx.insert(projects).values(columns(project)).returning({ id: projects.id });
+    // now() is fixed for the whole transaction, so new projects without createdAt get distinct, increasing stamps
+    // to keep their /projects order (sorted by created_at) equal to the folder order.
+    const start = Date.now();
+    for (const [i, project] of plan.add.entries()) {
+      const values = { createdAt: new Date(start + i), ...columns(project) };
+      const [{ id }] = await tx.insert(projects).values(values).returning({ id: projects.id });
       await writeGallery(tx, id, project);
     }
   });

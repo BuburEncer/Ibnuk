@@ -62,7 +62,7 @@ function readLink(data: Record<string, unknown>, field: string): string | null {
 }
 
 function readMedia(dir: string, file: unknown, kind: keyof typeof MEDIA, field: string): string {
-  if (typeof file !== "string" || basename(file) !== file || !existsSync(join(dir, file))) {
+  if (typeof file !== "string" || basename(file) !== file || !existsSync(join(dir, file)) || !statSync(join(dir, file)).isFile()) {
     throw new FieldError(field, `file ${JSON.stringify(file)} not found in the folder`);
   }
   const { types, max, magic } = MEDIA[kind];
@@ -78,7 +78,8 @@ function readProject(dir: string, slug: string): ContentProject {
   if (!SLUG.test(slug)) throw new FieldError("slug", "folder name must be lowercase letters, digits and single dashes");
   let data: Record<string, unknown>;
   try {
-    data = JSON.parse(readFileSync(join(dir, "project.json"), "utf8"));
+    // Strip a BOM: Windows editors and PowerShell often write one.
+    data = JSON.parse(readFileSync(join(dir, "project.json"), "utf8").replace(/^﻿/, ""));
   } catch (e) {
     throw new FieldError("project.json", `missing or invalid JSON (${(e as Error).message})`);
   }
@@ -122,10 +123,13 @@ function readProject(dir: string, slug: string): ContentProject {
     source: projectSource(link ?? "", link2 ?? ""),
     category,
     createdAt,
-    image: data.image === undefined ? null : readMedia(dir, data.image, "image", "image"),
-    video: data.video === undefined ? null : readMedia(dir, data.video, "video", "video"),
+    image: data.image == null ? null : readMedia(dir, data.image, "image", "image"),
+    video: data.video == null ? null : readMedia(dir, data.video, "video", "video"),
     gallery: gallery.map((item: unknown, i: number) => {
       const entry = (item ?? {}) as Record<string, unknown>;
+      for (const key of Object.keys(entry)) {
+        if (key !== "file" && key !== "caption") throw new FieldError(`gallery[${i}].${key}`, "unknown field");
+      }
       const caption = typeof entry.caption === "string" ? entry.caption.trim() : "";
       if (!caption || caption.length > MAX_CAPTION) {
         throw new FieldError(`gallery[${i}].caption`, `is required, at most ${MAX_CAPTION} characters`);

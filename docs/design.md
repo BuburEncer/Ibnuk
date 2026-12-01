@@ -186,3 +186,37 @@ app/projects/[id]/media/[kind]/route.ts    # kind = image | video
 ### Testing
 
 `tests/media-route.test.ts` memanggil `GET` dengan DB tiruan: header, 304, 206/416, `kind` asing, id tidak valid, nilai lama yang bukan data URL, gambar di kolom video, dan 503. `tests/validate.test.ts` menguji `parseVideoDataUrl`. Source check di `tests/projects-page.test.ts` memastikan query memakai tanda `hasImage`/`hasVideo` dan halaman memakai route.
+
+## Import proyek dari folder konten
+
+Bagian ini mengikuti PRD "Perubahan: halaman admin diganti script import". `/admin` masih ada sampai T-013.
+
+### Format folder
+
+```
+content/projects/<slug>/
+  project.json      title, category wajib; technologies, link, link2, createdAt, image, video, gallery opsional
+  description.md    opsional, paragraf dipisah satu baris kosong
+  <file media>      disebut namanya dari project.json
+```
+
+`gallery` berisi array `{ "file": "...", "caption": "..." }` dengan urutan yang sama seperti di halaman. Nama folder adalah slug (`^[a-z0-9]+(-[a-z0-9]+)*$`). Field yang tidak dikenal ditolak, supaya salah ketik seperti `titel` tidak lolos diam-diam. `createdAt` menentukan urutan di `/projects`. Tulis lengkap dengan zona waktu (`2026-10-27T13:54:03Z`), karena tanggal tanpa zona dibaca sebagai waktu lokal mesin. Tanpa field itu, insert memberi tiap proyek baru waktu sekarang yang naik 1 ms per proyek mengikuti urutan folder, dan update tidak mengubah nilai yang tersimpan. Field `image` atau `video` yang bernilai `null` dianggap tidak ada. `project.json` boleh diawali BOM.
+
+### Alur
+
+`lib/content.ts` membaca semua folder, memvalidasi, dan mengubah media jadi data URL. Aturannya diambil dari `lib/validate.ts` dan `lib/platform.ts`, sama dengan `/admin`. Bedanya hanya batas video 20 MB, karena import tidak lewat batas request Vercel. Semua folder yang salah dilaporkan sekaligus, dan tidak ada yang ditulis.
+
+`lib/import-plan.ts` membandingkan isi folder dengan snapshot DB dan menghasilkan daftar tambah, ubah, hapus dan tetap. Media dibandingkan lewat hash `md5`: script mengambil `md5(image)` dari Postgres, jadi base64 di DB tidak perlu dimuat. Galeri dibandingkan sebagai satu hash dari pasangan keterangan dan hash gambar sesuai urutan, sehingga perubahan urutan juga terdeteksi.
+
+`scripts/import.mts` dijalankan dengan `tsx` (`npm run import`). Tanpa `--apply`, script hanya mencetak rencana. Dengan `--apply`, semua perubahan ditulis dalam satu `db.transaction`. Update mempertahankan `id`, jadi URL `/projects/[id]` tetap. Galeri sebuah proyek ditulis ulang hanya kalau hash-nya berubah, satu insert per gambar supaya urutan id mengikuti urutan file.
+
+### Keputusan
+
+- **Kolom `slug` unik, boleh kosong**: baris lama tanpa slug tidak dikelola import. Baris itu tidak diubah atau dihapus, hanya dihitung. Dengan begitu isi DB yang sekarang aman sampai T-012 memberinya slug.
+- **Sinkron penuh, bukan per proyek**: folder adalah sumber data. Proyek yang foldernya dihapus ikut terhapus dari DB, termasuk galerinya (cascade). Dry run di depan mencegah hapus yang tidak disengaja.
+- **Waktu dikirim dari script, bukan `defaultNow()`**: di dalam transaksi `now()` sama untuk semua baris, jadi urutan proyek baru jadi acak. Drizzle menyimpan `Date` sebagai jam UTC, sedangkan `defaultNow()` memakai zona waktu server DB. Neon memakai UTC, jadi production konsisten. DB lokal ini memakai `Asia/Bangkok`, sehingga baris lama dari `defaultNow()` dan baris dari import bisa berselisih 7 jam saat diurutkan.
+- **Folder `content/projects` wajib ada**: folder yang tidak ditemukan dianggap salah ketik, bukan katalog kosong, jadi import berhenti sebelum menghapus apa pun.
+
+### Testing
+
+`tests/content.test.ts` membuat folder sementara dan menguji hasil baca serta setiap jenis error. `tests/import-plan.test.ts` menguji planner tanpa DB. Penulisan ke DB dicek manual di DB lokal: tambah, jalankan ulang tanpa perubahan, ubah keterangan, data tidak valid, gagal paksa setelah insert pertama (rollback, jumlah baris tetap), urutan dua proyek baru, lalu hapus.

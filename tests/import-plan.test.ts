@@ -88,6 +88,11 @@ describe("planImport", () => {
     expect(planImport([swapped], [db]).update[0].changes).toEqual(["gallery"]);
   });
 
+  it("treats an equal createdAt as unchanged", () => {
+    const plan = planImport([content("a", { createdAt: new Date("2026-10-27T00:00:00Z") })], [row(1, "a")]);
+    expect(plan.unchanged).toEqual(["a"]);
+  });
+
   it("keeps the stored createdAt when content has none", () => {
     expect(planImport([content("a", { createdAt: null })], [row(1, "a")]).unchanged).toEqual(["a"]);
   });
