@@ -47,7 +47,8 @@ describe("error page", () => {
     expect(error).toMatch(/^["']use client["']/);
     expect(error).toContain('className="subpage"');
     expect(error).toMatch(/<h1[^>]*>Something went wrong<\/h1>/);
-    expect(error).toMatch(/onClick=\{\(\) => reset\(\)\}/);
+    // Server render errors only recover when the payload is refetched before the boundary resets.
+    expect(error).toMatch(/router\.refresh\(\);\s*reset\(\);/);
     expect(error).toMatch(/href="\/">home</);
   });
 });

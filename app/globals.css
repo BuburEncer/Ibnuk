@@ -115,7 +115,8 @@ select:focus-visible,
   cursor: pointer;
 }
 
-.subpage .empty button:hover {
+.subpage .empty button:hover,
+.subpage .empty button:focus-visible {
   text-decoration: underline;
 }
 
