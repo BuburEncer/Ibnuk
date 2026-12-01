@@ -8,4 +8,4 @@ T-006 | done | P2 | bug | Reject non-http project links | -
 T-007 | done | P2 | chore | Patch dependency advisories | -
 T-008 | done | P1 | bug | Fit admin uploads in Vercel body limit | -
 T-009 | done | P3 | chore | Upgrade drizzle-orm to 0.45 | -
-T-010 | todo | P3 | chore | Upgrade vitest to 5 | -
+T-010 | done | P3 | chore | Upgrade vitest to 5 | -
