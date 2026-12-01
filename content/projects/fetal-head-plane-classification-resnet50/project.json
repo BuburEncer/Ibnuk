@@ -1,0 +1,26 @@
+{
+  "title": "Fetal Head Plane Classification Resnet50",
+  "technologies": "Python, PyTorch, ResNet50, Grad-CAM",
+  "link": "https://www.kaggle.com/code/ibnuqayyim/fetal-head-plane-classification-resnet50",
+  "link2": "https://github.com/BuburEncer/fetal-head-classification",
+  "category": "ai",
+  "createdAt": "2026-10-27T13:54:03.297Z",
+  "gallery": [
+    {
+      "file": "gallery-01.png",
+      "caption": "Sample ultrasound image for each class: transcerebellar, transthalamic and transventricular planes."
+    },
+    {
+      "file": "gallery-02.png",
+      "caption": "Training curves over 34 epochs. Validation accuracy settles around 84%."
+    },
+    {
+      "file": "gallery-03.png",
+      "caption": "Confusion matrix on the test set. Most errors are transthalamic images predicted as transventricular."
+    },
+    {
+      "file": "gallery-04.png",
+      "caption": "Grad-CAM heatmaps showing which regions of the fetal head the model relies on for each plane."
+    }
+  ]
+}

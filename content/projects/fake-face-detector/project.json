@@ -1,0 +1,30 @@
+{
+  "title": "Fake Face Detector",
+  "technologies": "Python, PyTorch, torchvision, timm, scikit-learn",
+  "link": "https://github.com/BuburEncer/fake-face-detector",
+  "link2": "https://www.kaggle.com/code/ibnuqayyim/real-or-fake-faces-with-vit",
+  "category": "ai",
+  "createdAt": "2026-10-27T13:54:03.302Z",
+  "gallery": [
+    {
+      "file": "gallery-01.png",
+      "caption": "Dataset samples: real faces on top, AI-generated faces below."
+    },
+    {
+      "file": "gallery-02.png",
+      "caption": "ViT-Base/16 confusion matrix on 3,000 test images, reaching 99.23% accuracy."
+    },
+    {
+      "file": "gallery-03.png",
+      "caption": "ROC curve (AUC 0.9996) and predicted probability distribution for real and AI-generated faces."
+    },
+    {
+      "file": "gallery-04.png",
+      "caption": "Comparison of ViT-Base/16 against ResNet-50 and EfficientNet-B0 baselines."
+    },
+    {
+      "file": "gallery-05.png",
+      "caption": "Attention heatmaps showing where the model focuses when classifying test faces."
+    }
+  ]
+}

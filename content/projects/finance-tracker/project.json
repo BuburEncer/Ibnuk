@@ -1,0 +1,29 @@
+{
+  "title": "Finance Tracker",
+  "technologies": "React Native, Expo, Node.js, Express, MySQL",
+  "link": "https://github.com/BuburEncer/Aplikasi-Keuangan",
+  "category": "software",
+  "createdAt": "2026-10-27T13:54:03.304Z",
+  "gallery": [
+    {
+      "file": "gallery-01.jpg",
+      "caption": "Home screen with total balance, monthly income and expenses, quick actions, account balances and latest transactions."
+    },
+    {
+      "file": "gallery-02.jpg",
+      "caption": "Transaction history grouped by date, filterable by income or expense, with totals at the bottom."
+    },
+    {
+      "file": "gallery-03.jpg",
+      "caption": "Add transaction form: choose expense or income, enter amount and description, pick a category and the account to charge."
+    },
+    {
+      "file": "gallery-04.jpg",
+      "caption": "Monthly report with balance, income, expenses, savings rate and spending per category."
+    },
+    {
+      "file": "gallery-05.jpg",
+      "caption": "Accounts screen listing cash and bank accounts with their balances, plus edit and delete actions."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "4231",
+  "technologies": "React, Redux, Tailwind CSS, Node.js, Express, MySQL, React Native, Expo",
+  "link": "https://github.com/BuburEncer/433",
+  "category": "software",
+  "createdAt": "2026-11-26T16:50:08.873Z",
+  "gallery": [
+    {
+      "file": "gallery-01.png",
+      "caption": "Home page: Champions League hero, shortcuts to news, fixtures and standings, and the latest news below."
+    },
+    {
+      "file": "gallery-02.png",
+      "caption": "News page: featured article with the most recent stories listed alongside, each with image, summary and date."
+    },
+    {
+      "file": "gallery-03.png",
+      "caption": "Fixtures and results: upcoming matches with team crests and kickoff time, with a tab to switch to finished matches."
+    },
+    {
+      "file": "gallery-04.png",
+      "caption": "Standings table: played, won, drawn, lost and points for every team, with rank badges colored by qualification zone."
+    }
+  ]
+}

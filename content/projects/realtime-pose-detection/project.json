@@ -1,0 +1,25 @@
+{
+  "title": "Realtime Pose Detection",
+  "technologies": "Python, Streamlit, YOLOv8-pose, streamlit-webrtc, OpenCV",
+  "link": "https://github.com/BuburEncer/realtime-pose-detection",
+  "category": "ai",
+  "createdAt": "2026-10-27T13:54:03.303Z",
+  "gallery": [
+    {
+      "file": "gallery-01.png",
+      "caption": "Streamlit interface: confidence threshold and overlay toggles on the left, live camera feed in the middle, detected pose with knee and hip angles and per-pose statistics on the right."
+    },
+    {
+      "file": "gallery-02.jpg",
+      "caption": "Standing pose detected: knee angle 177.2°, hip angle 171.3°, skeleton and keypoints drawn in green."
+    },
+    {
+      "file": "gallery-03.jpg",
+      "caption": "Sitting pose detected: knee angle 130.5°, hip angle 129.5°, skeleton and keypoints drawn in blue."
+    },
+    {
+      "file": "gallery-04.jpg",
+      "caption": "Squatting pose detected: knee angle 39.4°, hip angle 57.9°, skeleton and keypoints drawn in orange."
+    }
+  ]
+}

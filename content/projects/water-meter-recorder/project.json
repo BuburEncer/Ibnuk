@@ -1,0 +1,33 @@
+{
+  "title": "Water Meter Recorder",
+  "technologies": "Python, Flask, React, Vite, MySQL, OpenCV, Tesseract",
+  "link": "https://github.com/BuburEncer/Pencatat-Meter",
+  "category": "software",
+  "createdAt": "2026-10-27T13:54:03.304Z",
+  "gallery": [
+    {
+      "file": "gallery-01.png",
+      "caption": "Recording dashboard: field officers identify a customer by scanning their QR code with the camera or typing the customer ID manually."
+    },
+    {
+      "file": "gallery-02.png",
+      "caption": "Meter serial lookup: upload a photo of the meter's serial number for OCR, or enter the serial manually."
+    },
+    {
+      "file": "gallery-03.png",
+      "caption": "Generate QR: create a downloadable QR code for any customer ID, to be attached to the customer's meter."
+    },
+    {
+      "file": "gallery-04.png",
+      "caption": "Usage input form: customer details, start and end meter readings with automatic total usage, a 3-month average option for problem meters, and optional meter and house photos."
+    },
+    {
+      "file": "gallery-05.png",
+      "caption": "Customer reading history for the last three months, showing start and end readings, usage and the officer who recorded it."
+    },
+    {
+      "file": "gallery-06.png",
+      "caption": "Recording status for the current period: recorded vs. pending customers, overall progress and the list of customers still to visit."
+    }
+  ]
+}
