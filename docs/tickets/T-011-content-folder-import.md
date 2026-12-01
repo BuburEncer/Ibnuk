@@ -1,11 +1,11 @@
 # T-011: Add content folder import script
 - Tipe: feature
-- Status: todo
+- Status: in-progress
 - Prioritas: P2
 - Bergantung pada: -
 - Sumber: PRD, bagian "Perubahan: halaman admin diganti script import"
 - Branch: t-011-content-folder-import
-- Plan: -
+- Plan: docs/superpowers/plans/2026-12-01-t-011-content-folder-import.md
 ## Deskripsi
 Pemilik ingin mengisi proyek dari file di repo, bukan lewat `/admin`. Buat `npm run import` yang membaca `content/projects/<folder>/` (satu file data plus file media) dan menyamakan isi tabel `projects` dan `project_images` dengan folder itu. Tanpa flag, script hanya mencetak rencana. Dengan `--apply`, script menulis.
 ## Kriteria penerimaan

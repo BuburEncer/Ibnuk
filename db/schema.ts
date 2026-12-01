@@ -11,6 +11,7 @@ export const projects = pgTable("projects", {
   category: text("category"),
   image: text("image"),
   video: text("video"),
+  slug: text("slug").unique(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
