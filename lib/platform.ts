@@ -5,7 +5,9 @@ const HOSTS: [string, string, string][] = [
 
 function matchHost(url: string) {
   try {
-    const host = new URL(url).hostname;
+    const { protocol, hostname: host } = new URL(url);
+    // "javascript://github.com/..." parses with a github.com host, so the scheme must be checked too.
+    if (protocol !== "https:" && protocol !== "http:") return null;
     for (const [needle, key, label] of HOSTS) {
       if (host === needle || host.endsWith(`.${needle}`)) return { key, label };
     }

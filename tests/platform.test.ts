@@ -12,7 +12,11 @@ describe("platformKey", () => {
     "javascript://github.com/%0aalert(1)",
     "data://github.com/x",
     "file://github.com/etc/passwd",
-  ])("rejects non-http scheme %s even when the host matches", (url) => {
+    "JAVASCRIPT://github.com/x",
+    "java\tscript://github.com/x",
+    "https://github.com@evil.com/x",
+    "https://github.com.evil.com/x",
+  ])("rejects %j as a GitHub or Kaggle link", (url) => {
     expect(platformKey(url)).toBeNull();
   });
 });

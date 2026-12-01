@@ -241,6 +241,14 @@ describe("project update validation", () => {
     expect(updateSet).not.toHaveBeenCalled();
   });
 
+  it.each(["link", "link2"])("rejects a javascript: %s before update", async (field) => {
+    const { updateProject } = await loadActions();
+    await expect(
+      updateProject(form({ ...valid, id: "1", [field]: "javascript://github.com/%0aalert(1)" })),
+    ).rejects.toThrow("REDIRECT:/admin?error=invalid");
+    expect(updateSet).not.toHaveBeenCalled();
+  });
+
   it("rejects an invalid id before update", async () => {
     const { updateProject } = await loadActions();
     await expect(
