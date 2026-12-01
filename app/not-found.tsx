@@ -13,8 +13,7 @@ export default function NotFound() {
       <p className="title">404</p>
       <h1 className="subtitle">Page not found</h1>
       <p className="empty">
-        This page does not exist or has moved. Go back <Link href="/">home</Link> or see the{" "}
-        <Link href="/projects">projects</Link>.
+        This page does not exist or has moved. Go back <Link href="/">home</Link>.
       </p>
     </main>
   );

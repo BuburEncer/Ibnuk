@@ -38,6 +38,5 @@ describe("not found page", () => {
     expect(notFound).toMatch(/className="title\b/);
     expect(notFound).toMatch(/<h1[^>]*>Page not found<\/h1>/);
     expect(notFound).toMatch(/href="\/">home</);
-    expect(notFound).toMatch(/href="\/projects">projects</);
   });
 });
