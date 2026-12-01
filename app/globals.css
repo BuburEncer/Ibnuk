@@ -99,9 +99,24 @@ select:focus-visible,
 }
 
 /* Links inside muted text are bold, like the links on the home card, so they read as links without hover. */
-.subpage .empty a {
+.subpage .empty a,
+.subpage .empty button {
   font-weight: 700;
   color: #222;
+}
+
+/* A text action that reads like the links beside it. */
+.subpage .empty button {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.subpage .empty button:hover {
+  text-decoration: underline;
 }
 
 .projects-page {

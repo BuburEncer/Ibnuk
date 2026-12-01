@@ -40,3 +40,14 @@ describe("not found page", () => {
     expect(notFound).toMatch(/href="\/">home</);
   });
 });
+
+describe("error page", () => {
+  it("matches the site layout, retries with reset and links home", () => {
+    const error = readFileSync(new URL("../app/error.tsx", import.meta.url), "utf8");
+    expect(error).toMatch(/^["']use client["']/);
+    expect(error).toContain('className="subpage"');
+    expect(error).toMatch(/<h1[^>]*>Something went wrong<\/h1>/);
+    expect(error).toMatch(/onClick=\{\(\) => reset\(\)\}/);
+    expect(error).toMatch(/href="\/">home</);
+  });
+});
