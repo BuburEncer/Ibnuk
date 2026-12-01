@@ -1,6 +1,6 @@
 # T-013: Remove admin page and write actions
 - Tipe: refactor
-- Status: todo
+- Status: in-progress
 - Prioritas: P2
 - Bergantung pada: T-011, T-012
 - Sumber: PRD, bagian "Perubahan: halaman admin diganti script import"
