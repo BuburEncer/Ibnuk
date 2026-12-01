@@ -8,6 +8,7 @@ import {
   MAX_IMAGE_BYTES,
   hasAllowedVideoMagic,
   MAX_VIDEO_BYTES,
+  MAX_CAPTION,
 } from "../../lib/validate";
 import { db } from "../../lib/db";
 import { platformKey, projectSource } from "../../lib/platform";
@@ -136,8 +137,6 @@ export async function deleteProject(formData: FormData): Promise<void> {
   }
   redirect("/projects");
 }
-
-const MAX_CAPTION = 500;
 
 function readCaption(formData: FormData): string {
   const caption = ((formData.get("caption") as string) || "").trim();
