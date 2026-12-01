@@ -98,6 +98,12 @@ select:focus-visible,
   font-style: italic;
 }
 
+/* Links inside muted text are bold, like the links on the home card, so they read as links without hover. */
+.subpage .empty a {
+  font-weight: 700;
+  color: #222;
+}
+
 .projects-page {
   width: 100%;
   max-width: 45rem;

@@ -30,3 +30,14 @@ describe("gallery failure states", () => {
     expect(detail).toContain("Could not load the gallery. Please try again later.");
   });
 });
+
+describe("not found page", () => {
+  it("uses the subpage layout and links back to the site", () => {
+    const notFound = readFileSync(new URL("../app/not-found.tsx", import.meta.url), "utf8");
+    expect(notFound).toContain('className="subpage"');
+    expect(notFound).toMatch(/className="title\b/);
+    expect(notFound).toMatch(/<h1[^>]*>Page not found<\/h1>/);
+    expect(notFound).toMatch(/href="\/">home</);
+    expect(notFound).toMatch(/href="\/projects">projects</);
+  });
+});
