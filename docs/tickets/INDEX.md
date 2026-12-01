@@ -9,3 +9,6 @@ T-007 | done | P2 | chore | Patch dependency advisories | -
 T-008 | done | P1 | bug | Fit admin uploads in Vercel body limit | -
 T-009 | done | P3 | chore | Upgrade drizzle-orm to 0.45 | -
 T-010 | done | P3 | chore | Upgrade vitest to 5 | -
+T-011 | todo | P2 | feature | Add content folder import script | -
+T-012 | todo | P2 | chore | Move current projects into content folder | T-011
+T-013 | todo | P2 | refactor | Remove admin page and write actions | T-011, T-012
