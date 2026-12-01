@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal portfolio for Ibnu Qayyim. Minimalist hero, curated projects list, single-password admin.
+Personal portfolio for Ibnu Qayyim. Minimalist hero, curated projects list, project detail pages with a gallery. The site only reads the DB.
 
 ## Stack
 
@@ -15,6 +15,7 @@ Personal portfolio for Ibnu Qayyim. Minimalist hero, curated projects list, sing
 - `npm run test` — unit tests
 - `npm run generate` — Drizzle migration generate
 - `npm run migrate` — apply migrations
+- `npm run import` — dry run of syncing `content/projects` into the DB; `-- --apply` writes it
 
 ## Folder structure
 
@@ -22,21 +23,22 @@ Personal portfolio for Ibnu Qayyim. Minimalist hero, curated projects list, sing
 app/
   page.tsx            # hero
   projects/page.tsx   # curated project list
-  admin/              # password-protected CRUD
-  lib/                # db.ts, auth.ts, project utils
-  actions/            # Server Actions
+  projects/[id]/      # detail page, gallery image and media routes
+lib/                  # db.ts, project queries, validation, content reader, import planner
+content/projects/     # one folder per project: project.json, description.md, media
+scripts/import.mts    # npm run import
 db/
-  schema.ts           # projects table
+  schema.ts           # projects and project_images tables
   migrations/
 ```
 
 ## Conventions
 
 - Server Components query DB directly. No client fetch layer.
-- Admin writes via Server Actions, guarded by `ADMIN_PASSWORD` env.
-- Password compared server-side only. Never shipped to client.
-- Project listing seeded/curated manually via admin. No GitHub API.
-- Validation server-side: non-empty title, URL format for link.
+- No admin page, login or Server Actions. Projects are written only by `npm run import` from the owner's machine.
+- `content/projects` is the source of truth. Projects are matched to DB rows by `slug`; updates keep the row `id`.
+- Validation lives in `lib/validate.ts` and `lib/platform.ts`: non-empty title, category `ai`/`software`, http(s) GitHub/Kaggle links, media type and size, caption length.
+- Project listing is curated manually. No GitHub API.
 - DB failure shows friendly message, never raw error.
 
 ## Rules

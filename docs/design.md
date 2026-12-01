@@ -13,21 +13,23 @@ Referensi: `docs/PRD.md`. Berisi HOW. Tidak mengulang isi PRD.
 
 ## Arsitektur
 
-Next.js App Router. Halaman dibaca via Server Component langsung ke DB, tanpa lapisan fetch client. Admin pakai Server Actions. Tidak ada REST API terpisah.
+Next.js App Router. Halaman dibaca via Server Component langsung ke DB, tanpa lapisan fetch client. Situs hanya membaca DB: tidak ada halaman admin, login, Server Action, atau REST API. Proyek ditulis ke DB oleh `npm run import` dari komputer pemilik.
 
 ```
 app/
   page.tsx          # hero
   projects/page.tsx # daftar proyek per kategori
   projects/project-image.tsx # gambar lokal dengan fallback saat gagal dimuat
-  admin/            # halaman kelola proyek
-  lib/db.ts         # koneksi Drizzle
-  lib/auth.ts       # cek password admin
+lib/
+  db.ts             # koneksi Drizzle
+  content.ts        # baca dan validasi content/projects
+  import-plan.ts    # bandingkan isi folder dengan DB
+content/projects/   # satu folder per proyek
 db/
-  schema.ts         # tabel projects
+  schema.ts         # tabel projects dan project_images
   migrations/       # migrasi Drizzle
 scripts/
-  seed.mjs          # seed metadata proyek pilihan ke DB lokal
+  import.mts        # npm run import
 ```
 
 ## Skema DB
@@ -41,8 +43,8 @@ Tabel tunggal `projects`:
 - `link` text (URL proyek/repo)
 - `source` text, nullable (`github` atau `kaggle`)
 - `category` text, nullable (`ai` atau `software`)
-- `image` text, nullable (data URL base64 hasil upload, maks 2 MB, tipe PNG/JPEG/WebP/GIF)
-- `video` text, nullable (data URL base64 hasil upload, maks 4 MB, tipe MP4/WebM)
+- `image` text, nullable (data URL base64 yang ditulis `npm run import`, maks 2 MB, tipe PNG/JPEG/WebP/GIF)
+- `video` text, nullable (data URL base64 yang ditulis `npm run import`, maks 20 MB, tipe MP4/WebM)
 - `created_at` timestamp
 
 Kolom metadata nullable supaya baris lama tetap valid. Baris tanpa `category` tampil di seksi `Lainnya`.
@@ -50,42 +52,37 @@ Kolom metadata nullable supaya baris lama tetap valid. Baris tanpa `category` ta
 ## Alur data
 
 - `/` dan `/projects`: Server Component query Drizzle → render. Proyek kosong → tampil pesan kosong. Kegagalan DB → pesan "Gagal memuat proyek", dibedakan dari daftar kosong.
-- `/admin`: form. Submit → Server Action validasi password (`ADMIN_PASSWORD` env) lalu insert/update/delete.
-- Password salah → tolak dengan pesan. Benar → redirect `/projects` setelah aksi.
-- `npm run seed`: isi metadata proyek pilihan ke DB lokal. Skip entri yang link-nya sudah ada.
+- `npm run import`: baca `content/projects`, tampilkan rencana perubahan, dan dengan `--apply` tulis ke DB dalam satu transaksi. Lihat bagian "Import proyek dari folder konten".
 
 ## Validasi dan error handling
 
-- Semua field proyek divalidasi server-side (non-empty title, URL format untuk link, allowlist source dan category). Gambar: allowlist tipe PNG/JPEG/WebP/GIF, cek magic bytes, batas 2 MB.
+- Semua field proyek divalidasi oleh import sebelum ditulis (judul wajib, kategori `ai`/`software`, link hanya GitHub/Kaggle dengan http/https). Gambar: allowlist tipe PNG/JPEG/WebP/GIF, cek magic bytes, batas 2 MB. Video: MP4/WebM, batas 20 MB.
 - Kegagalan DB → pesan ramah, bukan stack trace.
-- Password tidak pernah dikirim ke client; dibandingkan di server.
 
 ## Testing
 
 TDD pada:
 - Schema Drizzle (kolom, tipe).
-- Cek password admin (benar/salah).
-- Util CRUD proyek (insert/update/delete).
-- Validasi source, category, dan upload gambar (tipe, ukuran, magic bytes).
+- Pembacaan dan validasi folder konten, serta planner import.
+- Validasi category dan media (tipe, ukuran, magic bytes).
 - Pengelompokan proyek per kategori.
-- Seed idempoten (link unik, tanpa duplikat).
+- Situs tanpa jalur tulis: tidak ada `app/admin`, Server Action, atau `ADMIN_PASSWORD` (`tests/read-only-site.test.ts`).
 
 Unit test via Vitest. Pengujian E2E manual.
 
 ## Keputusan kunci
 
 - **Server Components, bukan client fetch**: lebih sedikit kode, tanpa state casing. Skala portofolio kecil.
-- **Server Actions, bukan REST API**: tanpa boilerplate route handler. Cukup untuk admin tunggal.
+- **Import dari folder, bukan halaman admin**: pemilik satu-satunya penulis. Tanpa form login, situs publik tidak punya permukaan untuk brute force atau upload, dan data proyek ikut ter-versioning di git.
 - **Drizzle bukan Prisma**: lebih tipis, hasil bundle kecil, ramah serverless.
-- **Password tunggal, bukan user accounts**: satu admin. YAGNI auth penuh.
 - **Daftar proyek dikurasi manual**: tanpa GitHub API fetch. Stabil, terkontrol.
-- **Gambar base64 di Postgres, bukan file lokal atau hotlink**: Vercel menghapus `public/` tiap deploy, dan storage eksternal butuh API key. Satu kolom teks per media. Batas 2 MB untuk gambar, 4 MB untuk video, karena Vercel menolak request di atas 4,5 MB; bila media mulai besar, pindah ke object storage.
+- **Gambar base64 di Postgres, bukan file lokal atau hotlink**: Vercel menghapus `public/` tiap deploy, dan storage eksternal butuh API key. Satu kolom teks per media. Batas 2 MB untuk gambar dan 20 MB untuk video. Import jalan dari komputer pemilik, jadi tidak terkena batas request 4,5 MB di Vercel. Bila media mulai besar, pindah ke object storage.
 - **Media disajikan lewat route, bukan data URL di HTML**: data URL membuat ukuran halaman tumbuh bersama media (satu video 20 MB jadi sekitar 27 MB HTML). Halaman hanya menerima tanda `hasImage`/`hasVideo` dan memuat byte dari route. Lihat bagian "Media utama proyek".
 - **Satu kolom daftar, bukan grid kartu**: bahasa visual kartu bisnis di `/` diteruskan, halaman menyatu dengan hero.
 
 ## Yang sengaja ditunda (ponytail)
 
-- Rate limiting / lockout admin. Tambah bila admin diekspos publik.
+- Import parsial per proyek. Import selalu menyamakan seluruh isi DB dengan seluruh folder.
 
 ## Fitur: halaman detail dan galeri
 
@@ -101,7 +98,7 @@ Tabel baru `project_images`:
 - `caption` text, wajib
 - `created_at` timestamp
 
-Cascade di DB, jadi `deleteProject` tidak perlu kode tambahan. Urutan galeri `ORDER BY id`, tanpa kolom urutan karena pengaturan urutan masuk non-goal.
+Cascade di DB, jadi import cukup menghapus baris proyek dan galerinya ikut terhapus. Urutan galeri `ORDER BY id`, tanpa kolom urutan karena pengaturan urutan masuk non-goal.
 
 ### Route
 
@@ -129,25 +126,11 @@ Ikut tema situs yang sudah ada di `app/globals.css`. Tidak ada token, font, atau
 - Mobile: `.projects-page` diberi `min-width: 0` supaya lebar carousel tidak ikut melebarkan halaman.
 - Judul di `/projects` memakai `<Link>` dengan gaya tautan global (garis bawah saat hover/fokus), tanpa warna baru.
 
-### Server Actions
-
-Tiga action baru di `app/actions/projects.ts`, semuanya cek `checkPassword` dulu:
-
-- `addProjectImage`: `projectId`, file `image`, `caption`. Pakai ulang `readImage` (batas 2 MB, magic bytes). File kosong atau caption kosong → `invalid`.
-- `updateProjectImageCaption`: `id`, `caption`. Caption kosong → `invalid`.
-- `deleteProjectImage`: `id`.
-
-Caption wajib, maksimal 500 karakter; pelanggaran memberi `error=caption` dengan pesan sendiri. Error lain memakai `fail()` yang sudah ada (redirect ke `/admin?error=...`). Sukses → redirect ke `/admin`. Tanpa `revalidatePath` karena halaman publik memakai `force-dynamic`; tambahkan bila flag itu dihapus.
-
-### Admin
-
-Tiap item proyek di `/admin` dapat bagian Gallery: daftar thumbnail (pakai route gambar) dengan form caption dan tombol hapus, lalu satu form tambah (file + caption). Password diambil dari `password-context.tsx` seperti form lain.
-
 ### Testing
 
-TDD, Vitest, pola yang sama dengan `tests/project-actions.test.ts`:
+TDD, Vitest:
 
-- Action galeri: tambah sukses, tolak password salah, tolak caption kosong, tolak tipe salah dan file di atas 2 MB, ubah caption, hapus.
+- Validasi galeri (keterangan wajib, tipe dan ukuran gambar) diuji di `tests/content.test.ts`.
 - Fungsi pengurai data URL untuk route gambar: hasilkan tipe dan byte yang benar, tolak string yang bukan data URL gambar.
 - Halaman detail: id tidak valid → `notFound`.
 
@@ -159,9 +142,9 @@ Referensi: `docs/tickets/T-005-main-media-route.md`. Melengkapi route galeri di 
 
 ### Query
 
-`listProjects` dan `getProject` memilih kolom tetap lewat `projectFields` di `lib/projects.ts`. Kolom `image` dan `video` tidak ikut; sebagai gantinya ada `hasImage` dan `hasVideo`, dihitung dengan regex Postgres yang memakai allowlist tipe yang sama dengan parser route. Jadi tanda bernilai true hanya bila route memang akan menyajikan medianya. Tipe `Project` diturunkan dari hasil query, tidak ditulis ulang. Halaman publik dan admin tidak pernah menerima byte media.
+`listProjects` dan `getProject` memilih kolom tetap lewat `projectFields` di `lib/projects.ts`. Kolom `image` dan `video` tidak ikut; sebagai gantinya ada `hasImage` dan `hasVideo`, dihitung dengan regex Postgres yang memakai allowlist tipe yang sama dengan parser route. Jadi tanda bernilai true hanya bila route memang akan menyajikan medianya. Tipe `Project` diturunkan dari hasil query, tidak ditulis ulang. Halaman tidak pernah menerima byte media.
 
-Preview di `/projects`: kalau proyek tidak punya gambar utama maupun video, daftar memakai gambar galeri pertama lewat route galeri. Query hanya mengambil `coverImageId` (subquery `id` terkecil di `project_images`), bukan byte gambar. Di subquery, kolom ditulis `"projects"."id"` secara eksplisit karena Drizzle merender `${projects.id}` tanpa nama tabel, sehingga kolom itu terikat ke `project_images.id` dan hasilnya selalu null. Di daftar, `.projects-list .project-image` memakai `object-fit: contain` dengan latar `#f6f6f6`, jadi screenshot HP tidak terpotong. Halaman detail dan admin tetap memakai `cover`.
+Preview di `/projects`: kalau proyek tidak punya gambar utama maupun video, daftar memakai gambar galeri pertama lewat route galeri. Query hanya mengambil `coverImageId` (subquery `id` terkecil di `project_images`), bukan byte gambar. Di subquery, kolom ditulis `"projects"."id"` secara eksplisit karena Drizzle merender `${projects.id}` tanpa nama tabel, sehingga kolom itu terikat ke `project_images.id` dan hasilnya selalu null. Di daftar, `.projects-list .project-image` memakai `object-fit: contain` dengan latar `#f6f6f6`, jadi screenshot HP tidak terpotong. Halaman detail tetap memakai `cover`.
 
 ### Route
 
@@ -178,10 +161,10 @@ app/projects/[id]/media/[kind]/route.ts    # kind = image | video
 
 ### Keputusan
 
-- **`no-cache` + ETag, bukan `max-age`**: berbeda dengan gambar galeri, media utama diganti di tempat oleh `updateProject`. `max-age` akan menyajikan gambar lama setelah diganti. Dengan ETag, browser tetap bertanya tiap kali tetapi cukup menerima 304 bila isi sama.
+- **`no-cache` + ETag, bukan `max-age`**: berbeda dengan gambar galeri, media utama diganti di tempat oleh import, yang mempertahankan `id` baris. `max-age` akan menyajikan gambar lama setelah diganti. Dengan ETag, browser tetap bertanya tiap kali tetapi cukup menerima 304 bila isi sama.
 - **Range satu potong ditangani sendiri**: Safari tidak memutar video tanpa respons 206, dan Route Handler Next.js tidak menanganinya otomatis. Multi-range jarang dipakai pemutar video, jadi dilewati.
 - **Potongan 2 MiB dan stream untuk 200**: Vercel menolak respons non-stream di atas 4.5 MB (`FUNCTION_PAYLOAD_TOO_LARGE`). Pemutar membuka video dengan `bytes=0-`, jadi tanpa batas potongan video di atas 4.5 MB tidak bisa diputar setelah deploy. Pemutar otomatis meminta potongan berikutnya. Respons 200 tanpa Range dikirim sebagai `ReadableStream`, yang tidak kena batas itu.
-- **Byte tetap dibaca utuh dari DB per request**: untuk Range sekalipun, seluruh data URL dibaca lalu dipotong. Cukup untuk video maks 4 MB dan lalu lintas portofolio. Bila beban naik, pindah ke object storage.
+- **Byte tetap dibaca utuh dari DB per request**: untuk Range sekalipun, seluruh data URL dibaca lalu dipotong. Cukup untuk video maks 20 MB dan lalu lintas portofolio. Bila beban naik, pindah ke object storage.
 
 ### Testing
 
@@ -189,7 +172,7 @@ app/projects/[id]/media/[kind]/route.ts    # kind = image | video
 
 ## Import proyek dari folder konten
 
-Bagian ini mengikuti PRD "Perubahan: halaman admin diganti script import". `/admin` masih ada sampai T-013.
+Bagian ini mengikuti PRD "Perubahan: halaman admin diganti script import". `/admin` sudah dihapus di T-013, jadi import adalah satu-satunya jalur tulis.
 
 ### Format folder
 
@@ -204,7 +187,7 @@ content/projects/<slug>/
 
 ### Alur
 
-`lib/content.ts` membaca semua folder, memvalidasi, dan mengubah media jadi data URL. Aturannya diambil dari `lib/validate.ts` dan `lib/platform.ts`, sama dengan `/admin`. Bedanya hanya batas video 20 MB, karena import tidak lewat batas request Vercel. Semua folder yang salah dilaporkan sekaligus, dan tidak ada yang ditulis.
+`lib/content.ts` membaca semua folder, memvalidasi, dan mengubah media jadi data URL. Aturannya diambil dari `lib/validate.ts` dan `lib/platform.ts`. Semua folder yang salah dilaporkan sekaligus, dan tidak ada yang ditulis.
 
 `lib/import-plan.ts` membandingkan isi folder dengan snapshot DB dan menghasilkan daftar tambah, ubah, hapus dan tetap. Media dibandingkan lewat hash `md5`: script mengambil `md5(image)` dari Postgres, jadi base64 di DB tidak perlu dimuat. Galeri dibandingkan sebagai satu hash dari pasangan keterangan dan hash gambar sesuai urutan, sehingga perubahan urutan juga terdeteksi.
 

@@ -41,13 +41,6 @@ test("detail page renders a lazy gallery with captions", async () => {
   expect(carousel).toContain('aria-label="Next image"');
 });
 
-test("admin gallery thumbnails load from the image route", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const source = await readFile(new URL("../app/admin/gallery-admin.tsx", import.meta.url), "utf8");
-  expect(source).toContain("/images/");
-  expect(source).not.toContain("img.image");
-});
-
 test("project queries return media flags instead of media bytes", async () => {
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../lib/projects.ts", import.meta.url), "utf8");
@@ -73,13 +66,7 @@ test("project list falls back to the first gallery image as preview", async () =
   expect(page).toMatch(/hasImage \? \([\s\S]*coverImageId !== null &&\s*!project\.hasVideo/);
 });
 
-test("admin project type is derived, not a hand-written copy", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const source = await readFile(new URL("../app/admin/admin-actions.tsx", import.meta.url), "utf8");
-  expect(source).not.toMatch(/type Project = \{/);
-});
-
-test.each(["../app/projects/page.tsx", "../app/projects/[id]/page.tsx", "../app/admin/admin-actions.tsx"])(
+test.each(["../app/projects/page.tsx", "../app/projects/[id]/page.tsx"])(
   "%s loads main media from the media route",
   async (path) => {
     const { readFile } = await import("node:fs/promises");

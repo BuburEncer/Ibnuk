@@ -54,22 +54,6 @@ export async function listProjects(): Promise<ProjectListResult> {
   }
 }
 
-export async function listProjectImages(): Promise<{
-  images: { id: number; projectId: number; caption: string }[];
-  failed: boolean;
-}> {
-  try {
-    const images = await db
-      .select({ id: projectImages.id, projectId: projectImages.projectId, caption: projectImages.caption })
-      .from(projectImages)
-      .orderBy(asc(projectImages.id));
-    return { images, failed: false };
-  } catch (e) {
-    console.error("listProjectImages failed:", e);
-    return { images: [], failed: true };
-  }
-}
-
 export async function listGallery(
   projectId: number,
 ): Promise<{ images: { id: number; caption: string }[]; failed: boolean }> {

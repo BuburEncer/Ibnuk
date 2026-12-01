@@ -1,7 +1,3 @@
-export function isValidProjectSource(value: string): boolean {
-  return value === "github" || value === "kaggle";
-}
-
 export function isValidProjectCategory(value: string): boolean {
   return value === "ai" || value === "software";
 }
@@ -10,8 +6,8 @@ export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
 export const MAX_CAPTION = 500;
 
-// ponytail: video as base64 in Postgres; Vercel rejects request bodies over 4.5 MB, so the cap stays at 4 MB. Move to direct-to-storage uploads (Vercel Blob/S3) when videos must exceed that
-export const MAX_VIDEO_BYTES = 4 * 1024 * 1024;
+// ponytail: video as base64 in Postgres, written by `npm run import` from the owner's machine; move media to object storage if videos must exceed this.
+export const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 
 export function hasAllowedVideoMagic(bytes: Uint8Array, type: string): boolean {
   if (type === "video/mp4") {

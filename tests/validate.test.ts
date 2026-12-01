@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import {
-  isValidProjectSource,
   isValidProjectCategory,
   parseImageDataUrl,
   parseVideoDataUrl,
@@ -8,21 +7,6 @@ import {
   MAX_IMAGE_BYTES,
   hasAllowedVideoMagic,
 } from "../lib/validate";
-
-describe("isValidProjectSource", () => {
-  it("accepts github", () => {
-    expect(isValidProjectSource("github")).toBe(true);
-  });
-  it("accepts kaggle", () => {
-    expect(isValidProjectSource("kaggle")).toBe(true);
-  });
-  it("rejects unknown source", () => {
-    expect(isValidProjectSource("gitlab")).toBe(false);
-  });
-  it("rejects empty source", () => {
-    expect(isValidProjectSource("")).toBe(false);
-  });
-});
 
 describe("isValidProjectCategory", () => {
   it("accepts ai", () => {

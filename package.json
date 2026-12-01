@@ -9,7 +9,6 @@
     "test": "vitest run",
     "generate": "drizzle-kit generate",
     "migrate": "drizzle-kit migrate",
-    "seed": "node scripts/seed.mjs",
     "import": "tsx scripts/import.mts"
   },
   "dependencies": {

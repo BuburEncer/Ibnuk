@@ -7,10 +7,8 @@ import {
   isValidProjectCategory,
   MAX_CAPTION,
   MAX_IMAGE_BYTES,
+  MAX_VIDEO_BYTES,
 } from "./validate";
-
-// Import runs on the owner's machine, not through Vercel's 4.5 MB request cap.
-export const MAX_IMPORT_VIDEO_BYTES = 20 * 1024 * 1024;
 
 export type ContentProject = {
   slug: string;
@@ -37,7 +35,7 @@ const MEDIA = {
   },
   video: {
     types: { ".mp4": "video/mp4", ".webm": "video/webm" },
-    max: MAX_IMPORT_VIDEO_BYTES,
+    max: MAX_VIDEO_BYTES,
     magic: hasAllowedVideoMagic,
   },
 } as const;
