@@ -46,7 +46,7 @@ export function getProjectListState(
 
 export async function listProjects(): Promise<ProjectListResult> {
   try {
-    const rows = await selectProjects().orderBy(asc(projects.createdAt));
+    const rows = await selectProjects().orderBy(asc(projects.createdAt), asc(projects.id));
     return { projects: rows, failed: false };
   } catch (e) {
     console.error("listProjects failed:", e);
