@@ -69,6 +69,14 @@ describe("project write validation", () => {
     expect(insertValues).not.toHaveBeenCalled();
   });
 
+  it("rejects a javascript: link whose host looks like GitHub", async () => {
+    const { createProject } = await loadActions();
+    await expect(
+      createProject(form({ ...valid, link: "javascript://github.com/%0aalert(1)" })),
+    ).rejects.toThrow("REDIRECT:/admin?error=invalid");
+    expect(insertValues).not.toHaveBeenCalled();
+  });
+
   it("rejects unsupported category before insert", async () => {
     const { createProject } = await loadActions();
     await expect(createProject(form({ ...valid, category: "other" }))).rejects.toThrow(

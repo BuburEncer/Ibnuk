@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { platformLabel, orderedLinks } from "../lib/platform";
+import { platformKey, platformLabel, orderedLinks } from "../lib/platform";
+
+describe("platformKey", () => {
+  it("accepts http and https GitHub and Kaggle links", () => {
+    expect(platformKey("https://github.com/BuburEncer")).toBe("github");
+    expect(platformKey("https://www.kaggle.com/code/ibnuqayyim/demo")).toBe("kaggle");
+    expect(platformKey("http://github.com/BuburEncer")).toBe("github");
+  });
+
+  it.each([
+    "javascript://github.com/%0aalert(1)",
+    "data://github.com/x",
+    "file://github.com/etc/passwd",
+  ])("rejects non-http scheme %s even when the host matches", (url) => {
+    expect(platformKey(url)).toBeNull();
+  });
+});
 
 describe("orderedLinks", () => {
   it("puts GitHub first, Kaggle second, others after", () => {

@@ -4,6 +4,6 @@ T-002 | done | P2 | feature | Add project detail page linked from list | -
 T-003 | done | P2 | feature | Add gallery admin actions and UI | T-001
 T-004 | done | P2 | feature | Render gallery with lazy image route | T-001, T-003
 T-005 | done | P3 | refactor | Serve main image and video through a route | T-004
-T-006 | todo | P2 | bug | Reject non-http project links | -
+T-006 | in-progress | P2 | bug | Reject non-http project links | -
 T-007 | todo | P2 | chore | Patch dependency advisories | -
 T-008 | done | P1 | bug | Fit admin uploads in Vercel body limit | -

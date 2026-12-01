@@ -1,6 +1,6 @@
 # T-006: Reject non-http project links
 - Tipe: bug
-- Status: todo
+- Status: in-progress
 - Prioritas: P2
 - Bergantung pada: -
 - Sumber: security review 2026-12-01, temuan 1
