@@ -25,6 +25,11 @@ export function platformKey(url: string): string | null {
   return matchHost(url)?.key ?? null;
 }
 
+// Stored in projects.source; GitHub is the default when neither link names a known platform.
+export function projectSource(link: string, link2: string): string {
+  return platformKey(link) ?? platformKey(link2) ?? "github";
+}
+
 const RANKS: Record<string, number> = { github: 0, kaggle: 1 };
 
 export function orderedLinks(links: (string | null)[]): string[] {

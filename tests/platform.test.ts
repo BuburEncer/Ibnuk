@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { platformKey, platformLabel, orderedLinks } from "../lib/platform";
+import { platformKey, platformLabel, orderedLinks, projectSource } from "../lib/platform";
+
+describe("projectSource", () => {
+  it("uses the first link, then the second, then defaults to github", () => {
+    expect(projectSource("https://www.kaggle.com/code/x", "https://github.com/x")).toBe("kaggle");
+    expect(projectSource("", "https://www.kaggle.com/code/x")).toBe("kaggle");
+    expect(projectSource("", "")).toBe("github");
+  });
+});
 
 describe("platformKey", () => {
   it("accepts http and https GitHub and Kaggle links", () => {

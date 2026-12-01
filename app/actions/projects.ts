@@ -10,7 +10,7 @@ import {
   MAX_VIDEO_BYTES,
 } from "../../lib/validate";
 import { db } from "../../lib/db";
-import { platformKey } from "../../lib/platform";
+import { platformKey, projectSource } from "../../lib/platform";
 import { projectImages, projects } from "../../db/schema";
 
 type WriteError =
@@ -35,10 +35,6 @@ async function readImage(formData: FormData): Promise<string | null> {
   return `data:${file.type};base64,${buffer.toString("base64")}`;
 }
 
-function resolveSource(link: string, link2: string): string {
-  return (platformKey(link) ?? platformKey(link2) ?? "github") as string;
-}
-
 async function readVideo(formData: FormData): Promise<string | null> {  const file = formData.get("video");
   if (!(file instanceof File) || file.size === 0) return null;
   if (file.size > MAX_VIDEO_BYTES) fail("video-too-large");
@@ -53,7 +49,7 @@ export async function createProject(formData: FormData): Promise<void> {
   const link = ((formData.get("link") as string) || "").trim();
   const link2 = ((formData.get("link2") as string) || "").trim();
   const category = (formData.get("category") as string) || "";
-  const source = resolveSource(link, link2);
+  const source = projectSource(link, link2);
   if (
     !checkPassword(password) ||
     !title.trim() ||
@@ -90,7 +86,7 @@ export async function updateProject(formData: FormData): Promise<void> {
   const link = ((formData.get("link") as string) || "").trim();
   const link2 = ((formData.get("link2") as string) || "").trim();
   const category = (formData.get("category") as string) || "";
-  const source = resolveSource(link, link2);
+  const source = projectSource(link, link2);
   if (
     !checkPassword(password) ||
     !Number.isInteger(id) ||
