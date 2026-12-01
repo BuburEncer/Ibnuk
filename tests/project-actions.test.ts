@@ -137,14 +137,26 @@ describe("project write validation", () => {
     expect(insertValues).not.toHaveBeenCalled();
   });
 
-  it("rejects videos larger than 20MB before insert", async () => {
+  // Vercel rejects request bodies over 4.5 MB before the action runs, so the cap must stay below it.
+  function mp4OfSize(size: number) {
+    const bytes = new Uint8Array(size);
+    bytes.set([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70]);
+    return new File([bytes], "demo.mp4", { type: "video/mp4" });
+  }
+
+  it("accepts a 4 MB video", async () => {
     const { createProject } = await loadActions();
-    const big = new File([new Uint8Array(20 * 1024 * 1024 + 1)], "big.mp4", {
-      type: "video/mp4",
-    });
-    await expect(createProject(form({ ...valid, video: big }))).rejects.toThrow(
-      "REDIRECT:/admin?error=video-too-large",
-    );
+    await expect(
+      createProject(form({ ...valid, video: mp4OfSize(4 * 1024 * 1024) })),
+    ).rejects.toThrow("REDIRECT:/projects");
+    expect(insertValues).toHaveBeenCalled();
+  });
+
+  it("rejects videos larger than 4 MB before insert", async () => {
+    const { createProject } = await loadActions();
+    await expect(
+      createProject(form({ ...valid, video: mp4OfSize(4 * 1024 * 1024 + 1) })),
+    ).rejects.toThrow("REDIRECT:/admin?error=video-too-large");
     expect(insertValues).not.toHaveBeenCalled();
   });
 

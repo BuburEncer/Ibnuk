@@ -1,6 +1,6 @@
 # T-008: Fit admin uploads in Vercel body limit
 - Tipe: bug
-- Status: todo
+- Status: in-progress
 - Prioritas: P1
 - Bergantung pada: -
 - Sumber: cek kesiapan deploy 2026-12-01

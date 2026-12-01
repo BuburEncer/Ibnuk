@@ -8,7 +8,6 @@ import {
   hasAllowedImageMagic,
   MAX_IMAGE_BYTES,
   hasAllowedVideoMagic,
-  MAX_VIDEO_BYTES,
 } from "../lib/validate";
 
 describe("isValidLink", () => {
@@ -93,9 +92,6 @@ describe("hasAllowedVideoMagic", () => {
     expect(hasAllowedVideoMagic(junk, "video/mp4")).toBe(false);
     expect(hasAllowedVideoMagic(junk, "video/webm")).toBe(false);
     expect(hasAllowedVideoMagic(new Uint8Array(16), "video/avi")).toBe(false);
-  });
-  it("caps video size at 20MB", () => {
-    expect(MAX_VIDEO_BYTES).toBe(20 * 1024 * 1024);
   });
 });
 
