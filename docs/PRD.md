@@ -42,12 +42,12 @@ Sumber inspirasi: `https://fauzanrahman.com/` (kartu bisnis minimal). Referensi 
 
 ## Acceptance criteria
 
-- [ ] `GET /` menampilkan hero berisi nama "Ibnu Qayyim", lokasi, email, tautan GitHub `github.com/BuburEncer`, dan tautan resume.
-- [ ] `/projects` menampilkan proyek yang ada di DB, dikelompokkan menurut kategori, dengan gambar lokal bila tersedia.
-- [ ] Situs tidak punya `/admin`, Server Action yang menulis ke DB, atau env `ADMIN_PASSWORD`.
-- [ ] Menambah, mengubah atau menghapus folder proyek di `content/projects` lalu menjalankan `npm run import -- --apply` membuat `/projects` menampilkan perubahan itu.
-- [ ] struktur schema `projects` via Drizzle dengan migrasi.
-- [ ] kegagalan DB menampilkan pesan lalu lintas, bukan error mentah.
+- [x] `GET /` menampilkan hero berisi nama "Ibnu Qayyim", lokasi, email, tautan GitHub `github.com/BuburEncer`, dan tautan resume.
+- [x] `/projects` menampilkan proyek yang ada di DB, dikelompokkan menurut kategori, dengan gambar lokal bila tersedia.
+- [x] Situs tidak punya `/admin`, Server Action yang menulis ke DB, atau env `ADMIN_PASSWORD`.
+- [x] Menambah, mengubah atau menghapus folder proyek di `content/projects` lalu menjalankan `npm run import -- --apply` membuat `/projects` menampilkan perubahan itu.
+- [x] struktur schema `projects` via Drizzle dengan migrasi.
+- [x] kegagalan DB menampilkan pesan ramah, bukan error mentah.
 
 ## Constraints
 
@@ -87,16 +87,16 @@ Daftar `/projects` cuma muat satu gambar per proyek. Untuk proyek yang perlu dij
 
 ### Acceptance criteria
 
-- [ ] Judul tiap proyek di `/projects` adalah tautan ke `/projects/[id]`. Isi daftar lainnya tidak berubah.
-- [ ] `/projects/[id]` menampilkan judul, teknologi, deskripsi, video, gambar utama, dan tautan proyek.
-- [ ] `/projects/[id]` menampilkan gambar galeri urut dari yang paling lama diupload, tiap gambar dengan keterangannya.
-- [ ] Gambar galeri dimuat terpisah (lazy), tidak ditanam di HTML halaman.
-- [ ] `/projects/[id]` dengan id yang tidak ada mengembalikan 404.
-- [ ] Kegagalan DB di halaman detail menampilkan pesan ramah, bukan error mentah.
-- [ ] Import menerima gambar galeri PNG, JPEG, WebP dan GIF (maks 2 MB) dengan keterangan wajib.
-- [ ] Import menolak gambar dengan tipe salah, terlalu besar, atau tanpa keterangan, dan pesannya menyebut file mana.
-- [ ] Mengubah keterangan atau menghapus gambar di folder proyek lalu menjalankan import membuat galeri di `/projects/[id]` ikut berubah.
-- [ ] Menghapus proyek ikut menghapus semua gambar galerinya.
+- [x] Judul tiap proyek di `/projects` adalah tautan ke `/projects/[id]`. Isi daftar lainnya tidak berubah.
+- [x] `/projects/[id]` menampilkan judul, teknologi, deskripsi, video, gambar utama, dan tautan proyek.
+- [x] `/projects/[id]` menampilkan gambar galeri urut dari yang paling lama diupload, tiap gambar dengan keterangannya.
+- [x] Gambar galeri dimuat terpisah (lazy), tidak ditanam di HTML halaman.
+- [x] `/projects/[id]` dengan id yang tidak ada mengembalikan 404.
+- [x] Kegagalan DB di halaman detail menampilkan pesan ramah, bukan error mentah.
+- [x] Import menerima gambar galeri PNG, JPEG, WebP dan GIF (maks 2 MB) dengan keterangan wajib.
+- [x] Import menolak gambar dengan tipe salah, terlalu besar, atau tanpa keterangan, dan pesannya menyebut file mana.
+- [x] Mengubah keterangan atau menghapus gambar di folder proyek lalu menjalankan import membuat galeri di `/projects/[id]` ikut berubah.
+- [x] Menghapus proyek ikut menghapus semua gambar galerinya.
 
 ## Perubahan: halaman admin diganti script import
 
@@ -120,9 +120,9 @@ Halaman `/admin` adalah satu-satunya bagian situs yang menerima tulisan dari int
 
 ### Acceptance criteria
 
-- [ ] Tiap proyek adalah satu folder di `content/projects` berisi file data (judul, deskripsi, teknologi, link, kategori, keterangan galeri) dan file medianya.
-- [ ] `npm run import` tanpa flag hanya mencetak rencana perubahan (tambah, ubah, hapus) dan tidak menulis ke DB.
-- [ ] `npm run import -- --apply` menulis perubahan itu, dan menjalankannya dua kali berturut-turut tidak mengubah apa pun pada run kedua.
-- [ ] Data yang tidak valid membuat import gagal sebelum menulis apa pun, dengan pesan yang menyebut folder dan field yang salah.
-- [ ] Isi DB lokal yang sekarang sudah dipindahkan ke `content/projects`, dan import ke DB kosong menghasilkan `/projects` yang sama.
-- [ ] `/admin`, Server Action tulis, `ADMIN_PASSWORD` dan `scripts/seed.mjs` sudah dihapus, termasuk test-nya.
+- [x] Tiap proyek adalah satu folder di `content/projects` berisi file data (judul, deskripsi, teknologi, link, kategori, keterangan galeri) dan file medianya.
+- [x] `npm run import` tanpa flag hanya mencetak rencana perubahan (tambah, ubah, hapus) dan tidak menulis ke DB.
+- [x] `npm run import -- --apply` menulis perubahan itu, dan menjalankannya dua kali berturut-turut tidak mengubah apa pun pada run kedua.
+- [x] Data yang tidak valid membuat import gagal sebelum menulis apa pun, dengan pesan yang menyebut folder dan field yang salah.
+- [x] Isi DB lokal yang sekarang sudah dipindahkan ke `content/projects`, dan import ke DB kosong menghasilkan `/projects` yang sama.
+- [x] `/admin`, Server Action tulis, `ADMIN_PASSWORD` dan `scripts/seed.mjs` sudah dihapus, termasuk test-nya.
